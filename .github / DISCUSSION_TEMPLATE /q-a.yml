@@ -1,0 +1,24 @@
+title: "[otogi xunchain Q&A]: "
+labels: ["question", "android"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have a question about installing, extracting Xbox assets, or running the native ARM64 Android port of `otogi-xunchain`? Ask here!
+  - type: textarea
+    id: question-details
+    attributes:
+      label: Question
+      description: Clearly describe what you need help with (e.g., Termux XISO extraction, APK installation, touch controls, or graphics settings).
+      placeholder: Where should I place the extracted default.xbe and game files on my Android storage?
+    validations:
+      required: true
+  - type: input
+    id: device-info
+    attributes:
+      label: Android Device & OS Version (Optional)
+      description: Mention your smartphone model, chipset (Snapdragon/Dimensity), and Android version if relevant.
+      placeholder: Example: Redmi Note 13 Pro / Snapdragon 7s Gen 2 / Android 14
+    validations:
+      required: false
+      
