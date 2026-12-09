@@ -1,0 +1,55 @@
+name: Android ARM64 Build
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  android:
+    name: Android ARM64 (APK)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install Zig 0.17.0
+        uses: mlugg/setup-zig@v2
+        with:
+          version: 0.17.0
+
+      - name: Setup Python & Capstone
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install capstone
+
+      - name: Setup Java 17 & Android SDK/NDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - run: sdkmanager --install "ndk;27.2.12479018" "platforms;android-34" "build-tools;34.0.0"
+
+      - name: Cross-Compile Android ARM64 Library
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_SDK_ROOT }}/ndk/27.2.12479018
+        run: |
+          mkdir -p android-project/app/src/main/jniLibs/arm64-v8a
+          zig build -Dtarget=aarch64-linux-android -Doptimize=ReleaseFast \
+            --prefix android-project/app/src/main/jniLibs/arm64-v8a
+
+      - name: Build Android APK
+        working-directory: ./android-project
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: otogi-android-arm64
+          path: android-project/app/build/outputs/apk/debug/*.apk
+          
