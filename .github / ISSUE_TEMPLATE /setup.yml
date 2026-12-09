@@ -1,0 +1,44 @@
+name: Setup & Asset Extraction Issue (Android)
+description: Report an issue extracting Xbox ISO/XBE assets in Termux or installing the Android APK.
+title: "[otogi xunchain Setup]: "
+labels: ["setup", "android"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Having trouble setting up the native ARM64 Android port of `otogi-xunchain`? Fill out the details below so we can help you get it running.
+  - type: dropdown
+    id: setup-step
+    attributes:
+      label: Which step failed?
+      description: Select where you encountered the issue.
+      options:
+        - Installing otogi-android-arm64.apk
+        - Extracting Xbox ISO / default.xbe in Termux
+        - Placing game files in /sdcard/OtogiAndroid/
+        - First launch / Black screen on boot
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Describe the Issue
+      description: Explain what happened and what error message appeared.
+      placeholder: After extracting default.xbe with extract-xiso, the app says game assets not found...
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Android Device & OS Version
+      description: Mention your phone model, processor (Snapdragon/Dimensity), and Android version.
+      placeholder: Example: Poco F5 / Snapdragon 7+ Gen 2 / Android 14
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Termux Output or Logcat (Optional)
+      description: Paste any terminal output from Termux or Android logcat here.
+      render: shell
+      
