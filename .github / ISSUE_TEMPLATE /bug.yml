@@ -1,0 +1,42 @@
+name: Bug Report (otogi xunchain )
+description: Report a crash, graphics glitch, or touch control issue on the native Android ARM64 port.
+title: "[otogi xunchain Android Bug]: "
+labels: ["bug", "android"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for testing the native ARM64 Android port of `otogi-xunchain`! Please fill out the details below so we can reproduce the issue.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the bug, crash, or graphical issue clearly.
+      placeholder: The game crashes right after loading default.xbe on the title screen...
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to Reproduce
+      description: List the steps needed to trigger the bug.
+      placeholder: |
+        1. Install otogi-android-arm64.apk
+        2. Place extracted XISO files in /sdcard/OtogiAndroid/
+        3. Launch the app and press Start
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Android Device & Chipset
+      description: Specify your phone model, SoC (Snapdragon/Dimensity/Exynos), and Android version.
+      placeholder: Example: Poco F5 / Snapdragon 7+ Gen 2 / Android 14
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logcat / Error Output (Optional)
+      description: Paste any relevant logcat or ImGui debug overlay error text here.
+      render: shell
