@@ -1,0 +1,24 @@
+title: "[otogi xunchain]: "
+labels: ["enhancement", "android"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for contributing ideas to the native ARM64 Android port of `otogi-xunchain`!
+  - type: textarea
+    id: idea-summary
+    attributes:
+      label: Idea / Feature Summary
+      description: Briefly describe the Android feature, touch control tweak, or performance improvement you are suggesting.
+      placeholder: Add on-screen touch button opacity and scale customization in the ImGui overlay...
+    validations:
+      required: true
+  - type: input
+    id: device-specs
+    attributes:
+      label: Android Device Specifications (Optional)
+      description: Mention your smartphone model, SoC (Snapdragon/Dimensity), and Android OS version.
+      placeholder: Example: Poco F5 / Snapdragon 7+ Gen 2 / Android 14
+    validations:
+      required: false
+      
