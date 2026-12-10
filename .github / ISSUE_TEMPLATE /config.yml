@@ -1,0 +1,9 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 📖 Installation guide
+    url: https://github.com/dika737-ux/Otogi-XUnchain-Android#installation
+    about: Where the game files go and how to set the app up.
+  - name: 🔧 Otogi XUnchain Upstream (Desktop)
+    url: https://github.com/TGP482/XboxXBE-Recomp
+    about: Problems with the static recompiler or core runtime itself, which aren't specific to this Android port, belong there.
+    
